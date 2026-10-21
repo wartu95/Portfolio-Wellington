@@ -1,0 +1,293 @@
+---
+import { projects } from "../data/projects";
+import { skillCategories } from "../data/skills";
+import "../styles/story.css";
+
+const chapters = ["Origen", "Primer paso en TI", "Backend .NET", "Stack", "Proyectos", "Siguiente"];
+const featured = projects.filter((project) => project.featured).slice(0, 3);
+const shortUrl = (url: string) => url.replace(/^https?:\/\/(github\.com\/)?/, "").replace(/\/$/, "");
+
+const flowNodes = [
+  { title: "Cliente", detail: "Frontend" },
+  { title: "API REST", detail: "ASP.NET Core" },
+  { title: "Application", detail: "reglas de negocio" },
+  { title: "Infrastructure", detail: "EF Core · Repository" },
+  { title: "SQL Server", detail: "datos", ok: true },
+];
+
+const pillars = [
+  { title: "Análisis", text: "Requerimientos, reglas de negocio y flujos operativos." },
+  { title: "APIs REST", text: "Construcción y mantenimiento con C# y ASP.NET Core." },
+  { title: "Calidad", text: "Pruebas funcionales, validación de endpoints e incidencias." },
+  { title: "Colaboración", text: "Frontend, usuarios funcionales y GitHub en marcos ágiles." },
+];
+---
+
+<section id="trayectoria" class="story" aria-labelledby="story-title">
+  <h2 id="story-title" class="sr-only">Mi trayectoria</h2>
+  <p class="sr-only">
+    Recorrido animado: formación en Computación e Informática en CIBERTEC (2021 a 2024), soporte de TI en Beton
+    Decken (2025), analista desarrollador backend en Myper Software (desde marzo de 2026), el stack con el que
+    trabajo y los proyectos que lo demuestran. También está disponible como video.
+  </p>
+
+  <div class="story-pin">
+    <div class="story-bg" aria-hidden="true">
+      <div class="st-grid"></div>
+      <div class="st-orb st-orb-a"></div>
+      <div class="st-orb st-orb-b"></div>
+      <div class="st-orb st-orb-c"></div>
+      <div class="st-vignette"></div>
+      <div class="st-grain"></div>
+    </div>
+
+    <div class="story-stage" aria-hidden="true">
+      <!-- Apertura: se lee sin hacer scroll -->
+      <div class="scene sc-open">
+        <div class="head">
+          <div class="term-line">
+            <span class="prompt">~/carrera</span><span class="dollar">$</span><span>git log --oneline --reverse</span>
+          </div>
+          <p class="title"><span class="ln"><span>Mi <span class="accent">trayectoria</span></span></span></p>
+          <div class="subs"><p class="sub">Seis commits, de la formación en informática al backend .NET.</p></div>
+        </div>
+        <p class="hint">Desliza para recorrerla <span class="arrow">↓</span></p>
+      </div>
+
+      <!-- 1 · Origen -->
+      <div class="scene sc-origen">
+        <div class="head">
+          <div class="commit">
+            <span class="c-dot"></span><span class="c-hash">1c0e8a5</span><span
+              class="c-msg"
+              data-text="init: formación en Computación e Informática"></span><span class="caret"></span>
+          </div>
+          <p class="title"><span class="ln"><span>Computación</span></span><span class="ln"><span>e Informática</span></span></p>
+          <div class="subs">
+            <p class="sub"><strong>Egresado</strong><span class="dot">·</span>CIBERTEC<span class="dot">·</span>Lima</p>
+            <p class="sub sub-mono">La base técnica de todo lo que vino después.</p>
+          </div>
+        </div>
+        <div class="year-big"><span class="num">2021</span><span class="from">ago. 2021 — ago. 2024</span></div>
+      </div>
+
+      <!-- 2 · Primer paso en TI -->
+      <div class="scene sc-ti">
+        <div class="head">
+          <div class="commit">
+            <span class="c-dot"></span><span class="c-hash">7be04d2</span><span class="c-msg" data-text="feat: primer paso en TI"
+            ></span><span class="caret"></span>
+          </div>
+          <p class="title"><span class="ln"><span>Auxiliar de</span></span><span class="ln"><span>Soporte de TI</span></span></p>
+          <div class="subs">
+            <p class="sub"><strong>Beton Decken</strong><span class="dot">·</span>ene. — abr. 2025<span class="dot">·</span>Lima</p>
+          </div>
+        </div>
+        <div class="hl-list">
+          <div class="hl-item"><span class="n">01</span><span>Automaticé reportes y el registro de equipos con macros VBA.</span></div>
+          <div class="hl-item"><span class="n">02</span><span>Documenté procesos como soporte para la certificación ISO 9001:2015.</span></div>
+          <div class="hl-item"><span class="n">03</span><span>Soporte en instalación de software e inventario de equipos.</span></div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-bar">
+            <span class="dots"><i></i><i></i><i></i></span><span>inventario_equipos.xlsm</span><span class="macro"
+              ><i></i>▶ RegistrarEquipos()</span
+            >
+          </div>
+          <div class="sheet-head"><span>Equipo</span><span>Área</span><span>Serie</span><span>Estado</span></div>
+          <div class="sheet-rows"></div>
+          <div class="sheet-foot"><i></i><span>Reporte generado</span></div>
+        </div>
+      </div>
+
+      <!-- 3 · Backend .NET -->
+      <div class="scene sc-myper">
+        <div class="head">
+          <div class="commit">
+            <span class="c-dot"></span><span class="c-hash">a3f9c21</span><span
+              class="c-msg"
+              data-text="feat: backend .NET empresarial"></span><span class="caret"></span>
+          </div>
+          <p class="title">
+            <span class="ln"><span>Analista Desarrollador</span></span><span class="ln"><span class="accent">Backend</span></span>
+          </p>
+          <div class="subs">
+            <p class="sub"><strong>Myper Software</strong><span class="dot">·</span>mar. 2026 — actualidad<span class="dot">·</span>Lima, híbrido</p>
+            <p class="sub sub-ctx">Plataformas de gestión de personal y seguridad y salud ocupacional (SSOMA).</p>
+          </div>
+        </div>
+        <div class="pillars">
+          {
+            pillars.map((pillar, index) => (
+              <div class="pillar">
+                <span class="bar"><i></i></span>
+                <span class="n">{String(index + 1).padStart(2, "0")}</span>
+                <p class="pillar-name">{pillar.title}</p>
+                <p class="pillar-text">{pillar.text}</p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="flow">
+          <svg class="flow-lines"><path class="ln-req" pathLength="1"></path><path class="ln-res" pathLength="1"></path></svg>
+          <div class="packet req"></div>
+          <div class="packet res"></div>
+          {
+            flowNodes.map((node) => (
+              <div class="node">
+                <b>{node.title}</b>
+                <span>{node.detail}</span>
+                <i class="glow"></i>
+                {node.ok && <i class="glow ok"></i>}
+              </div>
+            ))
+          }
+          <div class="p-label req">GET /api/trabajadores</div>
+          <div class="p-label res">200 OK</div>
+        </div>
+      </div>
+
+      <!-- 4 · Stack (sale de src/data/skills.ts) -->
+      <div class="scene sc-stack">
+        <div class="head">
+          <div class="commit">
+            <span class="c-dot"></span><span class="c-hash">e41b7d0</span><span class="c-msg" data-text="chore: stack de trabajo"
+            ></span><span class="caret"></span>
+          </div>
+          <p class="title"><span class="ln"><span>Con qué</span></span><span class="ln"><span>construyo</span></span></p>
+          <div class="subs">
+            <p class="desc">
+              Backend empresarial con <strong>C#</strong> y <strong>ASP.NET Core</strong>, datos en <strong>SQL Server</strong> y
+              una arquitectura que se puede mantener.
+            </p>
+          </div>
+        </div>
+        <div class="stack">
+          {
+            skillCategories.map((category) => (
+              <div class={`cat ${category.className}`}>
+                <p class="cat-name"><i></i>{category.label}</p>
+                <div class="chips">
+                  {category.skills.map((skill) => <span class="chip">{skill.name}</span>)}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- 5 · Proyectos (salen de src/data/projects.ts) -->
+      <div class="scene sc-proy">
+        <div class="head">
+          <div class="commit">
+            <span class="c-dot"></span><span class="c-hash">5d2c9fa</span><span
+              class="c-msg"
+              data-text="test: proyectos que lo demuestran"></span><span class="caret"></span>
+          </div>
+          <p class="title"><span class="ln"><span>Proyectos que lo <span class="accent">demuestran</span></span></span></p>
+        </div>
+        <div class="cards">
+          {
+            featured.map((project) => (
+              <div class="card">
+                <div class="vis">
+                  {project.storyVisual === "layers" ? (
+                    <div class="layers">
+                      <div><i class="c-cyan" />Web · MVC</div>
+                      <div><i class="c-violet" />Application</div>
+                      <div><i class="c-mint" />Domain</div>
+                      <div><i class="c-cyan" />Infrastructure · SQL Server</div>
+                      <div><i class="c-muted" />Tests · xUnit + Moq</div>
+                    </div>
+                  ) : project.storyVisual === "tickets" ? (
+                    <div class="tickets">
+                      <div class="ticket"><i class="pr pr-high" />Acceso al sistema<span class="st"><em class="open">Abierto</em><em class="done">Resuelto</em></span></div>
+                      <div class="ticket"><i class="pr pr-mid" />Error en reporte<span class="st"><em class="prog">En curso</em><em class="done">Resuelto</em></span></div>
+                      <div class="ticket"><i class="pr pr-low" />Alta de usuario<span class="st"><em class="open">Abierto</em><em class="prog">En curso</em></span></div>
+                    </div>
+                  ) : project.storyVisual === "focus" ? (
+                    <div class="focus">
+                      <svg width="160" height="160" viewBox="0 0 160 160">
+                        <circle class="ring-bg" cx="80" cy="80" r="64" />
+                        <circle class="ring" cx="80" cy="80" r="64" pathLength="1" transform="rotate(-90 80 80)" />
+                      </svg>
+                      <div class="center"><div><b>1</b>proyecto<br />activo</div></div>
+                      <div class="bubble"><small>WhatsApp · Twilio</small>Llevas tiempo sin avanzar en tu proyecto activo.</div>
+                    </div>
+                  ) : (
+                    <img src={project.image} alt="" width="1920" height="1440" loading="lazy" decoding="async" />
+                  )}
+                </div>
+                <div class="body">
+                  <p class="card-name">{project.title}</p>
+                  <p class="card-text">{project.summary ?? project.description}</p>
+                  <div class="tags">{project.stack.slice(0, 4).map((tag) => <span>{tag}</span>)}</div>
+                  <div class="repo">↗ {shortUrl(project.demoUrl ?? project.codeUrl)}</div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- 6 · Siguiente -->
+      <div class="scene sc-next">
+        <div class="head">
+          <div class="commit">
+            <span class="c-dot"></span><span class="c-hash">HEAD →</span><span class="c-msg" data-text="siguiente"></span><span
+              class="caret"></span>
+          </div>
+          <p class="title"><span class="ln"><span>Software</span></span><span class="ln"><span class="accent">Engineer</span></span></p>
+          <div class="subs"><p class="sub sub-next">Base técnica sólida <span>+</span> comprensión del negocio.</p></div>
+        </div>
+      </div>
+
+      <!-- Línea de tiempo persistente -->
+      <div class="timeline">
+        <div class="tl-axis"></div>
+        {[2021, 2022, 2023, 2024, 2025, 2026].map((year) => <div class="tl-tick" data-yr={year}><i></i><span>{year}</span></div>)}
+        <div class="tl-bar cib" data-key="cib" data-from="2021.58" data-to="2024.58"><b></b><span>CIBERTEC</span></div>
+        <div class="tl-bar bd" data-key="bd" data-from="2025" data-to="2025.33"><b></b><span>Beton Decken</span></div>
+        <div class="tl-bar my" data-key="my" data-from="2026.17" data-to="2026.8"><b></b><span>Myper Software</span></div>
+        <div class="tl-dash" data-key="dash" data-from="2026.8" data-to="2027.45"></div>
+        <div class="tl-node now" data-yr="2026.8"><i></i><span>hoy</span></div>
+        <div class="tl-node se" data-yr="2027.45"><i></i><span>siguiente</span></div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-mask hud-names"><div class="hud-list">{chapters.map((name) => <span>{name}</span>)}</div></div>
+        <span class="hud-sep"></span>
+        <div class="hud-mask hud-num">
+          <div class="hud-list">{chapters.map((_, index) => <span>{String(index + 1).padStart(2, "0")}</span>)}</div>
+        </div>
+        <span>/ {String(chapters.length).padStart(2, "0")}</span>
+      </div>
+
+      <div class="scan"></div>
+    </div>
+
+    <div class="story-bar">
+      <button class="story-btn" type="button" data-open-video>
+        <span aria-hidden="true">▶</span> Ver como video <span class="story-btn-meta">57 s</span>
+      </button>
+      <div class="story-progress" aria-hidden="true"><i></i></div>
+      <a class="story-btn" href="#sobremi">Saltar <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+
+  <dialog id="story-video" class="story-dialog" aria-label="Mi trayectoria en video">
+    <video
+      src="/media/trayectoria.mp4"
+      poster="/media/trayectoria-poster.webp"
+      width="1280"
+      height="720"
+      controls
+      playsinline
+      preload="none"></video>
+    <form method="dialog"><button class="story-btn" type="submit">Cerrar</button></form>
+  </dialog>
+</section>
+
+<script>
+  import "../scripts/careerStory";
+</script>

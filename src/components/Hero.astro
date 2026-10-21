@@ -1,5 +1,16 @@
 ---
 import { profile } from "../data/profile";
+
+const [firstName, middle, ...lastNames] = profile.fullName.split(" ");
+
+// El mismo git log con el que abre el video.
+const commits = [
+  { hash: "1c0e8a5", message: "init: formación en Computación e Informática" },
+  { hash: "7be04d2", message: "feat: primer paso en TI" },
+  { hash: "a3f9c21", message: "feat: backend .NET empresarial" },
+  { hash: "e41b7d0", message: "chore: stack de trabajo" },
+  { hash: "5d2c9fa", message: "test: proyectos que lo demuestran" },
+];
 ---
 
 <section id="hero" aria-labelledby="hero-title">
@@ -7,29 +18,45 @@ import { profile } from "../data/profile";
 
   <div class="hero-content">
     <div class="hero-text">
-      <div class="typing-wrap" aria-label={`Roles: ${profile.roles.join(", ")}`}>
-        <span id="typing-text" data-roles={JSON.stringify(profile.roles)}></span><span class="cursor-blink"></span>
-      </div>
-      <h1 id="hero-title" class="hero-h1">
-        Hola, soy <span class="name-accent">{profile.name}</span>
-      </h1>
-      <p class="hero-sub">{profile.headline}</p>
-
-      <div class="hero-btns">
-        <a href={profile.cvUrl} class="btn-primary" download>
-          Descargar CV
-        </a>
-        <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          <img src="/assets/linkedin-svgrepo-com.svg" alt="" aria-hidden="true" /> LinkedIn
-        </a>
-        <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          <img src="/assets/github-svgrepo-com.svg" alt="" aria-hidden="true" /> GitHub
-        </a>
+      <div class="hero-term" aria-hidden="true">
+        <div class="term-line">
+          <span class="term-prompt">~/carrera</span><span class="term-dollar">$</span><span
+            class="term-cmd"
+            data-text="git log --oneline --reverse">git log --oneline --reverse</span
+          ><span class="term-caret"></span>
+        </div>
+        <div class="term-out">
+          {commits.map((commit) => <div class="term-row"><span class="term-hash">{commit.hash}</span>{commit.message}</div>)}
+        </div>
       </div>
 
-      <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
-        <span class="scroll-label">Desliza</span>
-        <span class="scroll-line"></span>
+      <div class="hero-main">
+        <h1 id="hero-title" class="hero-name">
+          <span class="ln"><span><span class="name-accent">{firstName}</span> {middle}</span></span>
+          <span class="ln"><span>{lastNames.join(" ")}</span></span>
+        </h1>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <p class="hero-role">
+          {profile.role}<span class="hero-role-sep" aria-hidden="true">·</span><span class="hero-role-loc">{profile.location}</span>
+        </p>
+        <p class="hero-sub">{profile.headline}</p>
+
+        <div class="hero-btns">
+          <a href={profile.cvUrl} class="btn-primary" download>
+            Descargar CV
+          </a>
+          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <img src="/assets/linkedin-svgrepo-com.svg" alt="" aria-hidden="true" /> LinkedIn
+          </a>
+          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <img src="/assets/github-svgrepo-com.svg" alt="" aria-hidden="true" /> GitHub
+          </a>
+        </div>
+
+        <a class="scroll-indicator" id="scroll-indicator" href="#trayectoria">
+          <span class="scroll-label">Desliza · mi trayectoria</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
       </div>
     </div>
 
@@ -44,12 +71,13 @@ import { profile } from "../data/profile";
         loading="eager"
         fetchpriority="high"
       />
+      <svg class="hero-ring" viewBox="0 0 340 340" aria-hidden="true"><circle cx="170" cy="170" r="168" pathLength="1"></circle></svg>
     </div>
   </div>
 </section>
 
 <script>
-  import "../scripts/typing";
+  import "../scripts/heroIntro";
   import "../scripts/scrollIndicator";
   import "../scripts/heroParticles";
 </script>
