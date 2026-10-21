@@ -1,4 +1,16 @@
-export const projects = [
+export interface Project {
+  title: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+  highlights: string[];
+  codeUrl: string;
+  demoUrl: string | null;
+  stack: string[];
+  featured: boolean;
+}
+
+export const projects: Project[] = [
   {
     title: "Mantenimiento de Trabajadores",
     image: "/assets/project-dotnet-workers.svg",

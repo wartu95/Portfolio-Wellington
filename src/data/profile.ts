@@ -2,6 +2,7 @@ export const profile = {
   name: "Wellington",
   fullName: "Wellington J. Armas Tuesta",
   role: "Backend Developer .NET Junior",
+  location: "Lima, Perú",
   roles: [
     "Backend Developer .NET Junior",
     "Analista Desarrollador Backend",

@@ -1,0 +1,693 @@
+/* Trayectoria v2: un git log que se recorre con el scroll natural de la página.
+   Cada commit entra con su animación (las del video) y la línea se llena al avanzar. */
+
+.journey {
+  --step-gap: 3.25rem;
+  scroll-margin-top: var(--nav-offset);
+}
+
+.journey .tone-violet { --tone: var(--c-accent2); --tone-soft: rgba(124, 106, 247, 0.18); }
+.journey .tone-mint { --tone: var(--c-accent3); --tone-soft: rgba(87, 229, 160, 0.18); }
+.journey .tone-cyan,
+.journey .tone-next { --tone: var(--c-accent1); --tone-soft: rgba(79, 195, 247, 0.18); }
+
+/* ---------- Encabezado ---------- */
+.journey-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.journey-head .section-title {
+  margin-bottom: 0.6rem;
+}
+
+.journey-lead {
+  max-width: 34rem;
+  color: var(--c-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.journey-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--c-glass-border);
+  border-radius: 999px;
+  background: var(--c-glass);
+  color: var(--c-text);
+  cursor: pointer;
+  font: 600 0.88rem/1 "Inter", sans-serif;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.journey-play {
+  color: var(--c-accent1);
+  font-size: 0.75rem;
+}
+
+.journey-video-meta {
+  color: var(--c-muted);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .journey-video-btn:hover {
+    border-color: rgba(79, 195, 247, 0.4);
+    background: rgba(79, 195, 247, 0.1);
+  }
+}
+
+.journey-video-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Línea de commits ---------- */
+.journey-log {
+  position: relative;
+}
+
+.log-track {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.log-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--c-accent2), var(--c-accent3) 45%, var(--c-accent1));
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.log-steps {
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  min-height: 72vh;
+  padding: 3rem 0 3rem var(--step-gap);
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.step-last {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 52vh;
+}
+
+/* Solo el commit en curso se ve al 100 %; los anteriores bajan a segundo plano. */
+.js .step {
+  opacity: 0.4;
+}
+
+.js .step.is-active {
+  opacity: 1;
+}
+
+.step-copy {
+  position: relative;
+}
+
+.step-dot {
+  position: absolute;
+  top: 0.12rem;
+  left: calc(-1 * var(--step-gap));
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: var(--c-bg);
+  transition:
+    background var(--duration-ui) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out);
+}
+
+.step.is-done .step-dot,
+.step.is-active .step-dot {
+  background: var(--tone);
+}
+
+.step.is-active .step-dot {
+  box-shadow:
+    0 0 0 6px var(--tone-soft),
+    0 0 26px var(--tone);
+}
+
+.step-last.is-active .step-dot {
+  background: var(--c-bg);
+  animation: journey-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes journey-pulse {
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(79, 195, 247, 0.08),
+      0 0 34px var(--c-accent1);
+  }
+}
+
+.commit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--c-text);
+  font: 500 0.92rem/1.4 "JetBrains Mono", ui-monospace, monospace;
+}
+
+.c-hash {
+  color: var(--c-accent2);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.1em;
+  margin-left: -0.45em;
+  animation: blink 0.75s step-end infinite;
+  background: var(--c-accent1);
+  opacity: 0;
+}
+
+.step.is-active .caret {
+  opacity: 1;
+}
+
+.step-title {
+  margin: 0.9rem 0 1rem;
+  color: var(--c-text);
+  font-family: "Raleway", sans-serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: initial;
+}
+
+.step-last .step-title {
+  font-size: clamp(3rem, 8.5vw, 7rem);
+  letter-spacing: -0.045em;
+}
+
+.step-title .ln {
+  display: block;
+  overflow: hidden;
+  margin: -0.08em 0 -0.1em;
+  padding: 0.08em 0 0.1em;
+}
+
+.step-title .ln > span {
+  display: inline-block;
+}
+
+.step-title .accent {
+  color: var(--c-accent1);
+}
+
+.step-meta {
+  color: var(--c-muted);
+  font-size: 1.08rem;
+  font-weight: 500;
+}
+
+.step-meta strong {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.step-meta .sep {
+  padding: 0 0.45em;
+  color: var(--tone);
+}
+
+.step-text {
+  max-width: 33rem;
+  margin-top: 0.8rem;
+  color: var(--c-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.step-last .step-text {
+  color: var(--c-text);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+}
+
+.step-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 33rem;
+  margin-top: 1.2rem;
+  list-style: none;
+  counter-reset: point;
+}
+
+.step-points li {
+  display: flex;
+  gap: 0.9rem;
+  color: var(--c-text);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  counter-increment: point;
+}
+
+.step-points li::before {
+  flex: none;
+  padding-top: 0.15rem;
+  color: var(--tone);
+  content: counter(point, decimal-leading-zero);
+  font: 500 0.8rem/1.4 "JetBrains Mono", ui-monospace, monospace;
+}
+
+.step-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.3rem;
+  list-style: none;
+}
+
+.step-tags li {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  border-radius: 999px;
+  background: rgba(79, 195, 247, 0.1);
+  color: #bfe9ff;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ---------- Visual: años ---------- */
+.vis-years {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+}
+
+.vis-years::before {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(124, 106, 247, 0.22), transparent);
+  content: "";
+  filter: blur(20px);
+}
+
+.yr-num {
+  color: transparent;
+  font-family: "Raleway", sans-serif;
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  -webkit-text-stroke: 2px rgba(124, 106, 247, 0.9);
+}
+
+.yr-range {
+  margin-top: 1rem;
+  color: var(--c-muted);
+  font: 500 0.9rem/1 "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- Visual: hoja de cálculo con macro ---------- */
+.vis-sheet {
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
+  background: rgba(18, 26, 42, 0.92);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: 44px;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  color: var(--c-muted);
+  font-size: 0.74rem;
+}
+
+.sheet-bar .dots {
+  display: flex;
+  gap: 6px;
+}
+
+.sheet-bar .dots i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.sheet-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macro {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(87, 229, 160, 0.1);
+  color: var(--c-accent3);
+}
+
+.macro i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px rgba(87, 229, 160, 0.6),
+    0 0 20px rgba(87, 229, 160, 0.35);
+  opacity: 0;
+}
+
+.sheet-head,
+.sheet-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 1fr 56px;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.sheet-head {
+  height: 36px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  color: var(--c-muted);
+  font: 600 0.72rem/1 "Inter", sans-serif;
+}
+
+.sheet-row {
+  position: relative;
+  height: 36px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+  color: var(--c-text);
+  font-size: 0.74rem;
+}
+
+.sheet-row .hl {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(90deg, rgba(79, 195, 247, 0.16), rgba(79, 195, 247, 0.04));
+  opacity: 0;
+}
+
+.sheet-row .id {
+  position: relative;
+}
+
+.sheet-row b {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(226, 232, 240, 0.28);
+  transform-origin: 0 50%;
+}
+
+.sheet-row em {
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(87, 229, 160, 0.12);
+  color: var(--c-accent3);
+  font: 600 0.66rem/1 "JetBrains Mono", ui-monospace, monospace;
+  font-style: normal;
+}
+
+.sheet-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 44px;
+  padding: 0 1rem;
+  color: var(--c-accent3);
+  font-size: 0.74rem;
+}
+
+.sheet-foot i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent3);
+}
+
+/* ---------- Visual: petición que recorre la API ---------- */
+.vis-flow {
+  --node-h: 56px;
+  --node-gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+}
+
+.flow-labels {
+  position: relative;
+  height: 1.6rem;
+  margin-bottom: 0.7rem;
+  font: 600 0.85rem/1.6rem "JetBrains Mono", ui-monospace, monospace;
+}
+
+.p-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.p-label.req {
+  color: var(--c-accent1);
+  opacity: 0;
+}
+
+.p-label.res {
+  color: var(--c-accent3);
+}
+
+.flow-body {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+}
+
+.flow-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--node-gap);
+}
+
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--node-h);
+  padding: 0 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: #141c2d;
+}
+
+.node b {
+  color: var(--c-text);
+  font: 700 0.98rem/1.1 "Raleway", sans-serif;
+}
+
+.node span {
+  margin-top: 0.3rem;
+  color: var(--c-muted);
+  font: 500 0.7rem/1 "JetBrains Mono", ui-monospace, monospace;
+}
+
+.node .glow {
+  position: absolute;
+  inset: -1px;
+  border: 1.5px solid var(--c-accent1);
+  border-radius: 10px;
+  box-shadow: 0 0 28px rgba(79, 195, 247, 0.32);
+  opacity: 0.18;
+}
+
+.flow-lane {
+  position: relative;
+}
+
+/* Las vías van del centro del primer nodo al centro del último (4 saltos de 68px). */
+.lane {
+  position: absolute;
+  top: calc(var(--node-h) / 2);
+  display: block;
+  width: 2px;
+  height: calc(4 * (var(--node-h) + var(--node-gap)));
+  border-radius: 2px;
+  transform-origin: 50% 0;
+}
+
+.lane.req {
+  left: 24px;
+  background: rgba(79, 195, 247, 0.4);
+}
+
+.lane.res {
+  left: 50px;
+  background: rgba(87, 229, 160, 0.35);
+  transform-origin: 50% 100%;
+}
+
+.packet {
+  position: absolute;
+  top: calc(var(--node-h) / 2 - 7px);
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.packet.req {
+  left: 18px;
+  background: var(--c-accent1);
+  box-shadow:
+    0 0 0 5px rgba(79, 195, 247, 0.18),
+    0 0 24px var(--c-accent1);
+}
+
+.packet.res {
+  left: 44px;
+  background: var(--c-accent3);
+  box-shadow:
+    0 0 0 5px rgba(87, 229, 160, 0.18),
+    0 0 24px var(--c-accent3);
+}
+
+/* ---------- Video opcional ---------- */
+.story-dialog {
+  width: min(1100px, calc(100% - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+.story-dialog::backdrop {
+  background: rgba(4, 7, 15, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.story-dialog video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+.story-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem;
+}
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width: 900px) {
+  .journey {
+    --step-gap: 2.4rem;
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    min-height: 0;
+    padding: 2.5rem 0 2.5rem var(--step-gap);
+  }
+
+  .step-last {
+    min-height: 0;
+  }
+
+  .js .step {
+    opacity: 0.5;
+  }
+
+  .vis-years {
+    align-items: flex-start;
+    justify-self: start;
+  }
+
+  .vis-sheet,
+  .vis-flow {
+    justify-self: start;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-video-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .step-title {
+    font-size: clamp(2rem, 9.5vw, 2.6rem);
+  }
+
+  .step-last .step-title {
+    font-size: clamp(2.8rem, 15vw, 3.6rem);
+  }
+
+  .sheet-head,
+  .sheet-row {
+    grid-template-columns: 52px 1fr 1fr 44px;
+    gap: 0.6rem;
+    padding: 0 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .step-last.is-active .step-dot {
+    animation: none;
+  }
+}

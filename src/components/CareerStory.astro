@@ -1,0 +1,227 @@
+---
+import "../styles/story.css";
+
+// Cada paso es un commit de la carrera, como en el git log del hero y del video.
+const steps = [
+  {
+    id: "origen",
+    tone: "violet",
+    hash: "1c0e8a5",
+    message: "init: formación en Computación e Informática",
+    title: ["Computación", "e Informática"],
+    meta: ["Egresado", "CIBERTEC", "Lima"],
+    text: "La base técnica de todo lo que vino después.",
+    visual: "years",
+  },
+  {
+    id: "soporte",
+    tone: "mint",
+    hash: "7be04d2",
+    message: "feat: primer paso en TI",
+    title: ["Auxiliar de", "Soporte de TI"],
+    meta: ["Beton Decken", "ene. — abr. 2025", "Lima"],
+    points: [
+      "Automaticé reportes y el registro de equipos con macros VBA.",
+      "Documenté procesos como soporte para la certificación ISO 9001:2015.",
+      "Soporte en instalación de software e inventario de equipos.",
+    ],
+    visual: "sheet",
+  },
+  {
+    id: "backend",
+    tone: "cyan",
+    hash: "a3f9c21",
+    message: "feat: backend .NET empresarial",
+    title: ["Analista Desarrollador", "Backend"],
+    accentLine: 1,
+    meta: ["Myper Software", "mar. 2026 — actualidad", "Lima, híbrido"],
+    text: "APIs REST con C# y ASP.NET Core para plataformas de gestión de personal y seguridad y salud ocupacional (SSOMA).",
+    tags: ["Análisis", "APIs REST", "Calidad", "Colaboración"],
+    visual: "flow",
+  },
+  {
+    id: "siguiente",
+    tone: "next",
+    hash: "HEAD →",
+    message: "siguiente",
+    title: ["Software", "Engineer"],
+    accentLine: 1,
+    text: "Base técnica sólida + comprensión del negocio.",
+  },
+];
+
+const sheetRows = [
+  [78, 52],
+  [61, 83],
+  [90, 47],
+  [55, 70],
+  [72, 58],
+  [48, 88],
+];
+
+const flowNodes = [
+  { title: "Cliente", detail: "Frontend" },
+  { title: "API REST", detail: "ASP.NET Core" },
+  { title: "Application", detail: "reglas de negocio" },
+  { title: "Infrastructure", detail: "EF Core · Repository" },
+  { title: "SQL Server", detail: "datos" },
+];
+---
+
+<section id="trayectoria" class="journey fade-in-section" aria-labelledby="journey-title">
+  <div class="journey-head">
+    <div>
+      <span class="section-label">Mi camino</span>
+      <h2 id="journey-title" class="section-title">Trayectoria</h2>
+      <p class="journey-lead">De la formación en informática al backend .NET, commit a commit.</p>
+    </div>
+    <button class="journey-video-btn" type="button" data-open-video>
+      <span class="journey-play" aria-hidden="true">▶</span> Verla en video <span class="journey-video-meta">57 s</span>
+    </button>
+  </div>
+
+  <div class="journey-log">
+    <div class="log-track" aria-hidden="true"><i class="log-fill"></i></div>
+    <ol class="log-steps">
+      {
+        steps.map((step) => (
+          <li class={`step tone-${step.tone}${step.visual ? "" : " step-last"}`} id={`paso-${step.id}`}>
+            <div class="step-copy">
+              <span class="step-dot" aria-hidden="true" />
+              <p class="commit">
+                <span class="c-hash">{step.hash}</span>
+                <span class="c-msg" data-text={step.message}>
+                  {step.message}
+                </span>
+                <span class="caret" aria-hidden="true" />
+              </p>
+              <h3 class="step-title">
+                {step.title.map((line, index) => (
+                  <span class="ln">
+                    <span class={index === step.accentLine ? "accent" : undefined}>{line}</span>
+                  </span>
+                ))}
+              </h3>
+              {step.meta && (
+                <p class="step-meta">
+                  <strong>{step.meta[0]}</strong>
+                  {step.meta.slice(1).map((item) => (
+                    <>
+                      <span class="sep" aria-hidden="true">·</span>
+                      {item}
+                    </>
+                  ))}
+                </p>
+              )}
+              {step.text && <p class="step-text">{step.text}</p>}
+              {step.points && (
+                <ul class="step-points">
+                  {step.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+              {step.tags && (
+                <ul class="step-tags">
+                  {step.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {step.visual === "years" && (
+              <div class="step-visual vis-years" aria-hidden="true">
+                <span class="yr-num">2024</span>
+                <span class="yr-range">ago. 2021 — ago. 2024</span>
+              </div>
+            )}
+
+            {step.visual === "sheet" && (
+              <div class="step-visual vis-sheet" aria-hidden="true">
+                <div class="sheet-bar">
+                  <span class="dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span class="sheet-file">inventario_equipos.xlsm</span>
+                  <span class="macro">
+                    <i />▶ RegistrarEquipos()
+                  </span>
+                </div>
+                <div class="sheet-head">
+                  <span>Equipo</span>
+                  <span>Área</span>
+                  <span>Serie</span>
+                  <span>Estado</span>
+                </div>
+                {sheetRows.map(([area, serie], index) => (
+                  <div class="sheet-row">
+                    <i class="hl" />
+                    <span class="id">EQ-{String(index + 1).padStart(2, "0")}</span>
+                    <span>
+                      <b style={`width:${area}%`} />
+                    </span>
+                    <span>
+                      <b style={`width:${serie}%`} />
+                    </span>
+                    <span class="st">
+                      <em>OK</em>
+                    </span>
+                  </div>
+                ))}
+                <div class="sheet-foot">
+                  <i />
+                  Reporte generado
+                </div>
+              </div>
+            )}
+
+            {step.visual === "flow" && (
+              <div class="step-visual vis-flow" aria-hidden="true">
+                <div class="flow-labels">
+                  <span class="p-label req">GET /api/trabajadores</span>
+                  <span class="p-label res">200 OK</span>
+                </div>
+                <div class="flow-body">
+                  <div class="flow-nodes">
+                    {flowNodes.map((node) => (
+                      <div class="node">
+                        <b>{node.title}</b>
+                        <span>{node.detail}</span>
+                        <i class="glow" />
+                      </div>
+                    ))}
+                  </div>
+                  <div class="flow-lane">
+                    <i class="lane req" />
+                    <i class="lane res" />
+                    <i class="packet req" />
+                    <i class="packet res" />
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <dialog id="story-video" class="story-dialog" aria-label="Mi trayectoria en video">
+    <video
+      src="/media/trayectoria.mp4"
+      poster="/media/trayectoria-poster.webp"
+      width="1280"
+      height="720"
+      controls
+      playsinline
+      preload="none"></video>
+    <form method="dialog"><button class="journey-video-btn" type="submit">Cerrar</button></form>
+  </dialog>
+</section>
+
+<script>
+  import "../scripts/careerStory";
+</script>

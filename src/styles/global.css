@@ -68,6 +68,15 @@ a {
   outline: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 h1,
 h2,
 h3 {
@@ -358,8 +367,72 @@ section {
 }
 
 .hero-text {
+  display: grid;
   flex: 1;
-  max-width: 640px;
+  max-width: 700px;
+}
+
+.hero-text > * {
+  grid-area: 1 / 1;
+}
+
+/* Mientras corre la intro, el contenido arranca oculto; si el script falla, aparece a los 3 s. */
+.js #hero:not(.is-ready) .hero-content {
+  visibility: hidden;
+  animation: hero-failsafe 0s 3s forwards;
+}
+
+@keyframes hero-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+.hero-term {
+  display: none;
+  align-self: center;
+  color: var(--c-muted);
+  font: 500 clamp(0.8rem, 1.15vw, 1rem) / 1.8 "JetBrains Mono", ui-monospace, monospace;
+  text-align: left;
+}
+
+#hero.is-intro .hero-term {
+  display: block;
+}
+
+.term-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-bottom: 1em;
+  font-size: 1.2em;
+  white-space: nowrap;
+}
+
+.term-prompt {
+  color: var(--c-accent3);
+}
+
+.term-cmd {
+  color: var(--c-text);
+}
+
+.term-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.15em;
+  margin-left: -0.55em;
+  animation: blink 0.75s step-end infinite;
+  background: var(--c-accent1);
+}
+
+.term-row {
+  white-space: nowrap;
+}
+
+.term-hash {
+  margin-right: 1em;
+  color: var(--c-accent2);
 }
 
 .hero-eyebrow {
@@ -377,25 +450,6 @@ section {
   text-transform: uppercase;
 }
 
-.typing-wrap {
-  min-height: 1.5em;
-  margin-bottom: 0.3rem;
-  color: var(--c-accent1);
-  font-family: "Raleway", sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.cursor-blink {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 2px;
-  animation: blink 0.75s step-end infinite;
-  background: var(--c-accent1);
-  vertical-align: middle;
-}
-
 @keyframes blink {
   0%,
   100% {
@@ -406,13 +460,51 @@ section {
   }
 }
 
-.hero-h1 {
-  margin-bottom: 1.2rem;
+.hero-name {
   color: var(--c-text);
   font-family: "Raleway", sans-serif;
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
   font-weight: 900;
-  line-height: 1.02;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.hero-name .ln {
+  display: block;
+  overflow: hidden;
+  margin: -0.08em 0 -0.1em;
+  padding: 0.08em 0 0.1em;
+}
+
+.hero-name .ln > span {
+  display: inline-block;
+}
+
+.hero-rule {
+  display: block;
+  width: min(100%, 520px);
+  height: 2px;
+  margin: 1.6rem 0 1.3rem;
+  background: linear-gradient(90deg, var(--c-accent1), rgba(124, 106, 247, 0.6) 55%, transparent);
+  transform-origin: 0 50%;
+}
+
+.hero-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  color: var(--c-text);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+}
+
+.hero-role-sep {
+  color: var(--c-accent1);
+}
+
+.hero-role-loc {
+  color: var(--c-muted);
 }
 
 .name-accent {
@@ -513,8 +605,30 @@ section {
 }
 
 .hero-img-wrap {
+  --hero-img: 300px;
   position: relative;
   flex: 0 0 320px;
+}
+
+.hero-ring {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: -10px;
+  width: calc(var(--hero-img) + 20px);
+  height: calc(var(--hero-img) + 20px);
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.hero-ring circle {
+  fill: none;
+  stroke: var(--c-accent1);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.85;
 }
 
 .hero-img-glow {
@@ -540,8 +654,8 @@ section {
 .hero-img {
   position: relative;
   z-index: 1;
-  width: 300px;
-  height: 300px;
+  width: var(--hero-img);
+  height: var(--hero-img);
   border: 2px solid rgba(79, 195, 247, 0.3);
   border-radius: 50%;
   box-shadow: 0 0 60px rgba(79, 195, 247, 0.15);
@@ -556,11 +670,12 @@ section {
 }
 
 .scroll-indicator {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem;
   opacity: 1;
+  text-decoration: none;
   transition: opacity 0.4s;
 }
 
@@ -1223,6 +1338,23 @@ section {
   transform: translate(-50%, -50%) scaleX(1);
 }
 
+/* Con siete enlaces el menú deja de caber antes de llegar a móvil. */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 1023px) {
   .projects-section {
     max-width: 100%;
@@ -1463,9 +1595,37 @@ footer {
     flex: 0 0 auto;
   }
 
-  .hero-img {
-    width: min(230px, 68vw);
-    height: min(230px, 68vw);
+  .hero-img-wrap {
+    --hero-img: min(230px, 68vw);
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-term {
+    justify-self: center;
+  }
+
+  .term-line {
+    gap: 0.6em;
+    font-size: 1em;
+  }
+
+  .term-row {
+    padding-left: 4.6em;
+    text-indent: -4.6em;
+    white-space: normal;
+  }
+
+  .hero-rule {
+    margin-right: auto;
+    margin-left: auto;
+    transform-origin: 50% 50%;
+  }
+
+  .hero-role {
+    justify-content: center;
   }
 
   .scroll-indicator {
@@ -1531,8 +1691,8 @@ footer {
     gap: 2rem;
   }
 
-  .hero-h1 {
-    font-size: clamp(2.1rem, 13vw, 3.1rem);
+  .hero-name {
+    font-size: clamp(2.3rem, 11.5vw, 3.1rem);
   }
 
   .btn-primary,
@@ -1556,7 +1716,7 @@ footer {
   .orb,
   .hero-img-glow,
   .scroll-line::after,
-  .cursor-blink {
+  .term-caret {
     animation: none;
   }
 
