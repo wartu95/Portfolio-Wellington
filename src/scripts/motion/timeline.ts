@@ -26,7 +26,7 @@ interface Key {
 }
 
 const DEF: Record<string, number> = {
-  opacity: 1, x: 0, y: 0, yp: 0, scale: 1, sx: 1, rx: 0, rot: 0, reveal: 1, blur: 0, draw: 1, chars: 1,
+  opacity: 1, x: 0, y: 0, yp: 0, scale: 1, sx: 1, sy: 1, rx: 0, rot: 0, reveal: 1, blur: 0, draw: 1, chars: 1,
 };
 
 export function createTimeline(root: ParentNode = document) {
@@ -87,6 +87,7 @@ export function createTimeline(root: ParentNode = document) {
     if ("rot" in v) tf.push(`rotate(${v.rot}deg)`);
     if ("scale" in v) tf.push(`scale(${v.scale})`);
     if ("sx" in v) tf.push(`scaleX(${v.sx})`);
+    if ("sy" in v) tf.push(`scaleY(${v.sy})`);
     if (tf.length) style.transform = tf.join(" ");
     if ("opacity" in v) style.opacity = String(v.opacity);
     if ("reveal" in v) style.clipPath = v.reveal >= 1 ? "none" : `inset(-20% ${(1 - v.reveal) * 100}% -20% -2%)`;

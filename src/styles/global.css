@@ -1338,6 +1338,23 @@ section {
   transform: translate(-50%, -50%) scaleX(1);
 }
 
+/* Con siete enlaces el menú deja de caber antes de llegar a móvil. */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 1023px) {
   .projects-section {
     max-width: 100%;
