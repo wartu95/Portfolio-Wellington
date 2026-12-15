@@ -1,10 +1,10 @@
 # Portfolio Wellington Armas
 
-Hola, soy Wellington J. Armas Tuesta, Backend Developer .NET Junior. Este es el código de mi portafolio personal, hecho con Astro y listo para desplegar en Netlify.
+Hola, soy Wellington J. Armas Tuesta, Backend Developer .NET Junior. Desarrollé [mi portafolio](https://wellington-armas.netlify.app/) con Astro y lo publiqué en Netlify.
 
 ## Agéndalo Fácil
 
-Prueba el recorrido de una reserva desde el cliente hasta el panel del negocio. La [demo interactiva](public/agendalo-facil/index.html) funciona sin servidor. Descarga el HTML con **Download raw file** y ábrelo en un navegador, o entra en `/agendalo-facil/` al ejecutar el portafolio. Los datos son ficticios y se reinician al recargar.
+[Prueba la demo de Agéndalo Fácil](https://wellington-armas.netlify.app/agendalo-facil/). Elige un horario para Ana, envía la solicitud y confirma la cita desde la agenda del negocio. Los datos son ficticios y se reinician al recargar la página.
 
 ![Agenda de Estudio Luna con solicitudes pendientes y citas confirmadas](public/assets/agendalo-agenda.png)
 
