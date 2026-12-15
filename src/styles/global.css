@@ -1,10 +1,10 @@
 :root {
   --c-bg: #0a0f1e;
   --c-accent1: #4fc3f7;
-  --c-accent2: #7c6af7;
+  --c-accent2: #b5a9ff;
   --c-accent3: #57e5a0;
   --c-text: #e2e8f0;
-  --c-muted: #94a3b8;
+  --c-muted: #aabbd0;
   --c-glass: rgba(255, 255, 255, 0.06);
   --c-glass-border: rgba(255, 255, 255, 0.12);
   --c-glass-hover: rgba(255, 255, 255, 0.1);
@@ -367,6 +367,7 @@ section {
 }
 
 .hero-text {
+  min-width: 0;
   display: grid;
   flex: 1;
   max-width: 700px;
@@ -881,6 +882,30 @@ section {
   will-change: transform;
 }
 
+.skills-toggle {
+  padding: .65rem 0;
+  border: 0;
+  color: var(--c-accent1);
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+
+.skills-marquee.is-still {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.is-still .skills-marquee-track {
+  width: auto;
+  flex-wrap: wrap;
+  animation: none;
+}
+.is-still .skill-pill[aria-hidden] {
+  display: none;
+}
+
 .skills-marquee:hover .skills-marquee-track,
 .skills-marquee:focus-within .skills-marquee-track {
   animation-play-state: paused;
@@ -1203,6 +1228,14 @@ section {
   object-fit: cover;
 }
 
+.project-case {
+  color: var(--c-accent1);
+  margin: 0 0 1.15rem;
+  align-self: flex-start;
+  text-underline-offset: .25em;
+  font-weight: 600;
+}
+
 .project-card-body {
   display: flex;
   flex: 1;
@@ -1339,10 +1372,10 @@ section {
   transform: translate(-50%, -50%) scaleX(1);
 }
 
-/* Con siete enlaces el menú deja de caber antes de llegar a móvil. */
+/* Mantener espacio para el selector de idioma. */
 @media (max-width: 1100px) {
   .nav-links {
-    gap: 1.75rem;
+    gap: 1.2rem;
   }
 }
 
@@ -1735,6 +1768,11 @@ footer {
   }
 
   #hero-canvas {
+    display: none;
+  }
+
+  .skill-pill[aria-hidden="true"],
+  .skills-toggle {
     display: none;
   }
 

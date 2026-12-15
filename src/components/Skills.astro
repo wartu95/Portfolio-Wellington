@@ -13,11 +13,12 @@ const skills = skillCategories.flatMap((category) =>
   <span class="section-label">Stack técnico</span>
   <h2 id="skills-title" class="section-title">Habilidades</h2>
 
-  <div class="skills-marquee" aria-label="Habilidades técnicas">
+  <button hidden type="button" class="skills-toggle" aria-controls="skills-list">Ver lista sin movimiento</button>
+  <div id="skills-list" class="skills-marquee">
     <div class="skills-marquee-track">
       {
         skills.map((skill) => (
-          <span class={`skill-pill ${skill.className}`} tabindex="0">
+          <span class={`skill-pill ${skill.className}`}>
             <span class="pill-dot" aria-hidden="true"></span>
             {skill.name}
           </span>
@@ -34,3 +35,15 @@ const skills = skillCategories.flatMap((category) =>
     </div>
   </div>
 </section>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".skills-toggle");
+  const list = document.getElementById("skills-list");
+  if (toggle && list) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const still = list.classList.toggle("is-still");
+      toggle.textContent = still ? "Reanudar movimiento" : "Ver lista sin movimiento";
+    });
+  }
+</script>

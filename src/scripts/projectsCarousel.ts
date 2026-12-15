@@ -13,6 +13,7 @@ if (track && prev && next && dotsWrap) {
   const updateDots = () => {
     dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, index) => {
       dot.classList.toggle("active", index === active);
+      dot.setAttribute("aria-current", String(index === active));
     });
   };
 
@@ -88,5 +89,6 @@ if (track && prev && next && dotsWrap) {
   });
 
   buildDots();
+  updateDots();
   updateArrows();
 }

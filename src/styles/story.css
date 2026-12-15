@@ -116,9 +116,9 @@
   min-height: 52vh;
 }
 
-/* Solo el commit en curso se ve al 100 %; los anteriores bajan a segundo plano. */
+/* Conserva el contraste de los pasos que están fuera de foco. */
 .js .step {
-  opacity: 0.4;
+  opacity: 0.93;
 }
 
 .js .step.is-active {
@@ -631,7 +631,7 @@
 }
 
 /* ---------- Tablet y móvil ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .journey {
     --step-gap: 2.4rem;
   }
@@ -645,10 +645,6 @@
 
   .step-last {
     min-height: 0;
-  }
-
-  .js .step {
-    opacity: 0.5;
   }
 
   .vis-years {

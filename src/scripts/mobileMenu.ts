@@ -28,6 +28,6 @@ if (menuButton && mobileMenu) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) closeMenu();
+    if (window.innerWidth > 960) closeMenu();
   }, { passive: true });
 }

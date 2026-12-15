@@ -54,22 +54,30 @@ if (form) {
         hideError(mensaje, errorMensaje);
       }
 
-      button.disabled = !ok;
       return ok;
     };
 
-    ["input", "blur"].forEach((eventName) => {
-      nombre.addEventListener(eventName, validate);
-      email.addEventListener(eventName, validate);
-      mensaje.addEventListener(eventName, validate);
-    });
+    for (const field of [nombre, email, mensaje]) {
+      field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) validate();
+        if (!form.hasAttribute("aria-busy")) {
+          status.textContent = "";
+          delete status.dataset.state;
+          button.disabled = false;
+        }
+      });
+    }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       status.textContent = "";
       status.removeAttribute("data-state");
 
-      if (!validate()) return;
+      if (form.hasAttribute("aria-busy")) return;
+      if (!validate()) {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
 
       button.disabled = true;
       button.textContent = "Enviando...";
@@ -102,7 +110,7 @@ if (form) {
       } finally {
         form.removeAttribute("aria-busy");
         button.textContent = "Enviar mensaje";
-        button.disabled = status.dataset.state === "success" || !validate();
+        button.disabled = status.dataset.state === "success";
       }
     });
   }

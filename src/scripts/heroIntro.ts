@@ -8,6 +8,7 @@ if (hero) {
   const { tw, $ } = tl;
   const NAME = 2.85;
   const END = NAME + 2.1;
+  const msPerUnit = 350;
 
   tw(".hero-term", 0.1, 0.5, { opacity: [0, 1], y: [16, 0] }, E.outCubic);
   tw(".term-cmd", 0.4, 0.9, { chars: [0, 1] }, E.linear);
@@ -43,7 +44,7 @@ if (hero) {
 
     let start = performance.now();
     const loop = (now: number) => {
-      const t = (now - start) / 1000;
+      const t = (now - start) / msPerUnit;
       if (t >= END) return finish();
       tl.seek(t);
       requestAnimationFrame(loop);
@@ -52,8 +53,7 @@ if (hero) {
 
     // Si la persona ya quiere avanzar, se salta la espera del terminal.
     const skip = () => {
-      const t = (performance.now() - start) / 1000;
-      if (t < NAME - 0.35) start = performance.now() - (NAME - 0.35) * 1000;
+      start = performance.now() - END * msPerUnit;
     };
     for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
       addEventListener(type, skip, { once: true, passive: true });
