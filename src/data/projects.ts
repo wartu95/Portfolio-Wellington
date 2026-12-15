@@ -4,13 +4,29 @@ export interface Project {
   imageAlt: string;
   description: string;
   highlights: string[];
-  codeUrl: string;
+  codeUrl: string | null;
   demoUrl: string | null;
   stack: string[];
   featured: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    title: "Agéndalo Fácil",
+    image: "/assets/agendalo-agenda.png",
+    imageAlt: "Agenda de Estudio Luna con citas pendientes y confirmadas",
+    description:
+      "Sistema de reservas para negocios de servicios. El cliente elige una hora desde el móvil y el equipo recibe la solicitud en su agenda.",
+    highlights: [
+      "Datos y permisos separados por negocio",
+      "Control de horarios y reintentos sin duplicar citas",
+      "Pruebas de API y recorridos de navegador con Playwright",
+    ],
+    codeUrl: null,
+    demoUrl: "/agendalo-facil/",
+    stack: ["ASP.NET Core 10", "SQL Server", "React", "TypeScript"],
+    featured: true,
+  },
   {
     title: "Mantenimiento de Trabajadores",
     image: "/assets/project-dotnet-workers.svg",

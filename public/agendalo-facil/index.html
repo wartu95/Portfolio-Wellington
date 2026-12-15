@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta name="description" content="Prueba el flujo de una cita en Agéndalo Fácil desde la reserva del cliente hasta la confirmación en la agenda.">
+  <title>Agéndalo Fácil · Demo de reservas</title>
+  <style>
+    :root{--ink:#11221e;--green:#176b50;--line:#d4ded7;--muted:#465d55;--wash:#e6f3ed;--paper:#f4f6f3}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    header,main,footer{width:min(1080px,92%);margin:auto}
+    header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{padding:22px 0;border-bottom:1px solid var(--line)}
+    .brand{display:flex;gap:10px;align-items:center;font-size:1.15rem;letter-spacing:-.04em}
+    svg,a,.eyebrow{color:var(--green)}
+    button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #859b90;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600}
+    button:hover:not(:disabled){border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+    :focus-visible{outline:3px solid #1261b1;outline-offset:4px}
+    button:disabled{cursor:default;background:#edf0ee;color:#52655e;text-decoration:line-through;border-color:var(--line)}
+    button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+    .quiet{border-color:transparent;color:var(--green);background:transparent;padding:8px}
+    .intro{padding:clamp(28px,5vw,56px) 0 28px;max-width:820px}
+    .eyebrow{font-weight:700;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.12;letter-spacing:-.05em;margin:10px 0 16px}
+    h2{font-size:1.55rem;letter-spacing:-.035em;margin:6px 0}
+    h3{font-size:1rem;margin:20px 0 10px}
+    p,small,footer{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}
+    article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
+    .summary{background:var(--paper);padding:16px;margin-top:20px;border-radius:10px}
+    .summary small,.item small{display:block;font-size:.88rem}
+    #slots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .primary{width:100%;margin-top:18px}
+    #conflict{margin:8px auto 0;display:block;font-size:.89rem;text-decoration:underline;text-underline-offset:4px}
+    #conflict[hidden]{display:none}
+    .item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+    time{font-weight:700;font-variant-numeric:tabular-nums}
+    .tag{padding:5px 10px;border-radius:6px;font-weight:650;font-size:.8rem;color:#15543e;background:var(--wash)}
+    .pending{color:#7b4906;background:#fff0cb}
+    .notice{padding:16px;margin-top:18px;border-left:4px solid var(--green);background:var(--wash);font-size:.96rem}
+    .notice:empty{display:none}
+    details{border-top:1px solid var(--line);margin:30px 0;padding-top:20px}
+    summary{cursor:pointer;font-weight:650;color:var(--green)}
+    details p{margin-top:12px;max-width:82ch}
+    footer{font-size:.88rem;padding:22px 0;border-top:1px solid var(--line)}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.item{gap:10px}header{padding:12px 0}.brand{font-size:1rem}.tag{padding:4px 7px}.intro{padding:26px 0 20px}}
+    @media(max-width:420px){.item{grid-template-columns:auto 1fr}.item .tag{grid-column:2;justify-self:start}}
+  </style>
+</head>
+<body>
+  <header>
+    <strong class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>Agéndalo Fácil</strong>
+    <button id="reset" class="quiet">↻ Reiniciar demo</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow">Estudio Luna · Demo interactiva</div>
+      <h1>Del enlace de reserva a la agenda</h1>
+      <p>Elige una hora para Ana y envía su solicitud. Después, confirma la cita como parte del equipo. Los datos son ficticios y solo se usan en esta página.</p>
+    </div>
+    <noscript>Activa JavaScript para probar el recorrido.</noscript>
+    <div class="grid">
+      <article aria-labelledby="client">
+        <div class="eyebrow">Vista del cliente</div>
+        <h2 id="client">Reserva de Ana Torres</h2>
+        <p>Viernes 18 de diciembre · Hora de Lima</p>
+        <div class="summary"><strong>Corte y peinado</strong><small>Camila Ruiz · 60 min · S/ 65.00</small></div>
+        <div id="picker">
+          <h3>Horarios disponibles</h3>
+          <div id="slots" role="group" aria-label="Elige una hora"></div>
+          <button class="primary" id="send">Enviar reserva</button>
+          <button class="quiet" id="conflict">Simular que otra persona toma el turno</button>
+        </div>
+        <div id="receipt" role="status" class="notice"></div>
+      </article>
+      <article aria-labelledby="business">
+        <div class="eyebrow">Vista del negocio</div>
+        <h2 id="business">Agenda de Camila</h2>
+        <p id="count"></p>
+        <div id="agenda"></div>
+        <button hidden class="primary" id="confirm">Confirmar cita de Ana</button>
+        <div id="tip" class="notice" role="status"></div>
+      </article>
+    </div>
+    <details>
+      <summary>¿Cómo evita la aplicación que se dupliquen las citas?</summary>
+      <p>En la aplicación, la API de ASP.NET Core vuelve a comprobar el horario al guardar. SQL Server coordina las escrituras de cada negocio dentro de una transacción. Si alguien se adelanta, React muestra los turnos restantes y conserva los datos del cliente.</p>
+      <p>Si se pierde la respuesta, la aplicación puede repetir la solicitud con la misma clave de idempotencia para recuperar la cita original. Esta demo reproduce los cambios de estado localmente.</p>
+    </details>
+  </main>
+  <footer><span>Wellington Armas · Agéndalo Fácil v0.1.0</span><a href="https://github.com/wartu95/Portfolio-Wellington">Portafolio en GitHub ↗</a></footer>
+  <script>
+    const el = id => document.getElementById(id);
+    const times = ['11:00', '12:00', '14:00', '15:00'];
+    let selected, state, taken;
+    function reset() {
+      selected = times[0];
+      state = 'choosing';
+      taken = null;
+      render();
+    }
+    function render() {
+      const choosing = state === 'choosing', pending = state === 'pending';
+      el('picker').hidden = !choosing;
+      el('conflict').hidden = Boolean(taken);
+      el('slots').replaceChildren(...times.map(time => {
+        const button = document.createElement('button');
+        button.textContent = time;
+        button.disabled = time === taken;
+        button.setAttribute('aria-pressed', String(selected === time));
+        button.onclick = () => {
+          selected = time;
+          render();
+          el('slots').querySelector('[aria-pressed=true]').focus();
+        };
+        return button;
+      }));
+      el('send').textContent = 'Enviar reserva · ' + selected;
+      const rows = [['09:00','Elena Reyes','Tratamiento capilar'],['10:00','Lucía León','Coloración']];
+      if (taken) rows.push([taken,'Rosa Gil','Corte y peinado']);
+      if (!choosing) rows.push([selected,'Ana Torres','Corte y peinado',pending]);
+      el('count').textContent = rows.length + ' citas · ' + (pending ? '1 pendiente de confirmar' : 'Todas confirmadas');
+      el('agenda').replaceChildren(...rows.sort(([a],[b])=>a.localeCompare(b)).map(([time,name,service,waiting])=>{
+        const item = document.createElement('div');
+        item.className = 'item';
+        const hour = document.createElement('time'), info = document.createElement('div');
+        const title = document.createElement('strong'), person = document.createElement('small'), badge = document.createElement('span');
+        hour.textContent = time;
+        title.textContent = service;
+        person.textContent = name;
+        info.append(title, person);
+        badge.textContent = waiting ? 'Pendiente' : 'Confirmada';
+        badge.className = waiting ? 'tag pending' : 'tag';
+        item.append(hour, info, badge);
+        return item;
+      }));
+      el('receipt').textContent = choosing
+        ? (taken ? 'El turno de las ' + taken + ' se ocupó. Los datos de Ana siguen guardados. Elige otro horario.' : '')
+        : (pending ? 'Pendiente de confirmación' : 'Cita confirmada') + ' · ' + selected + ' con Camila Ruiz. Referencia DEMO-01.';
+      el('confirm').hidden = !pending;
+      el('tip').textContent = choosing ? 'Aquí aparecerá la solicitud de Ana cuando la envíes.'
+        : pending ? 'La hora elegida ya está reservada. Confirma la cita para actualizar el comprobante de Ana.'
+        : 'Cita confirmada. El comprobante de Ana muestra el nuevo estado.';
+    }
+    el('conflict').onclick = () => {
+      taken = selected;
+      selected = times.find(time => time !== taken);
+      render();
+      el('slots').querySelector('[aria-pressed=true]').focus();
+    };
+    el('send').onclick = () => {
+      state = 'pending';
+      render();
+      el('confirm').focus();
+    };
+    el('confirm').onclick = () => {
+      state = 'confirmed';
+      render();
+      el('receipt').tabIndex = -1;
+      el('receipt').focus();
+    };
+    el('reset').onclick = reset;
+    reset();
+  </script>
+</body>
+</html>

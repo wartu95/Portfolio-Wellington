@@ -2,6 +2,12 @@
 
 Hola, soy Wellington J. Armas Tuesta, Backend Developer .NET Junior. Este es el código de mi portafolio personal, hecho con Astro y listo para desplegar en Netlify.
 
+## Agéndalo Fácil
+
+Prueba el recorrido de una reserva desde el cliente hasta el panel del negocio. La [demo interactiva](public/agendalo-facil/index.html) funciona sin servidor. Descarga el HTML con **Download raw file** y ábrelo en un navegador, o entra en `/agendalo-facil/` al ejecutar el portafolio. Los datos son ficticios y se reinician al recargar.
+
+![Agenda de Estudio Luna con solicitudes pendientes y citas confirmadas](public/assets/agendalo-agenda.png)
+
 ## Stack
 
 - Astro
@@ -58,7 +64,7 @@ Configuración recomendada:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- Node version: 20 o superior
+- Node.js 24 recomendado para reproducir la compilación
 
 El archivo `netlify.toml` ya trae la configuración de build, cabeceras de seguridad y caché para assets, así que normalmente solo conectas el repo y listo.
 

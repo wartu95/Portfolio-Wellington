@@ -1,14 +1,5 @@
 ---
-interface Project {
-  title: string;
-  image: string;
-  imageAlt: string;
-  description: string;
-  highlights: string[];
-  codeUrl: string;
-  demoUrl: string | null;
-  stack: string[];
-}
+import type { Project } from "../data/projects";
 
 const { project } = Astro.props as { project: Project };
 ---
@@ -36,11 +27,13 @@ const { project } = Astro.props as { project: Project };
     </ul>
 
     <div class="card-actions">
-      <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+      {project.codeUrl && <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
         <img src="/assets/github-svgrepo-com.svg" alt="" aria-hidden="true" /> Código
-      </a>
+      </a>}
       {
-        project.demoUrl && (
+        project.demoUrl?.startsWith("/") ? (
+          <a href={project.demoUrl} class="btn-primary">Probar demo →</a>
+        ) : project.demoUrl && (
           <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
             <img src="/assets/web-link-svgrepo-com.svg" alt="" aria-hidden="true" /> Ver Web
           </a>
