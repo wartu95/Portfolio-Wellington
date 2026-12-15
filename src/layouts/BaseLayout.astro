@@ -3,11 +3,13 @@ import "../styles/global.css";
 import { profile } from "../data/profile";
 
 interface Props {
+  lang?: "es" | "en";
   title?: string;
   description?: string;
 }
 
 const {
+  lang = "es",
   title = "Wellington J. Armas Tuesta | Backend Developer .NET Junior",
   description = "Portafolio de Wellington J. Armas Tuesta, Backend Developer .NET Junior con experiencia en C#, ASP.NET Core, SQL Server, APIs REST y soluciones empresariales SSOMA.",
 } = Astro.props as Props;
@@ -49,7 +51,7 @@ const schema = {
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <script is:inline>document.documentElement.classList.add("js");</script>
@@ -59,6 +61,12 @@ const schema = {
     <meta name="theme-color" content="#0a0f1e" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {["/", "/en/"].includes(Astro.url.pathname) && (
+      <>
+        <link rel="alternate" hreflang="es" href={new URL("/", siteUrl)} />
+        <link rel="alternate" hreflang="en" href={new URL("/en/", siteUrl)} />
+      </>
+    )}
     <link rel="icon" href={profile.favicon} type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +77,7 @@ const schema = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Portafolio de Wellington Armas" />
-    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "es_PE"} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

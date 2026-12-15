@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+
+const clips: Record<string, { src: string; poster: string; text: string }> = {
+  "agendalo-facil": {
+    src: "/media/reserva.mp4", poster: "/assets/reserva.webp",
+    text: "Ana escoge las 14:00. La solicitud aparece como pendiente en la agenda de Camila. Al confirmarla, el comprobante de Ana muestra la misma hora y referencia.",
+  },
+  helpdesk: {
+    src: "/media/tickets.mp4", poster: "/assets/helpdesk.webp",
+    text: "La bandeja muestra cuatro solicitudes. El agente filtra primero los tickets abiertos, después los que están en curso y por último los resueltos.",
+  },
+};
+---
+<BaseLayout title="Proyectos y decisiones técnicas | Wellington Armas" description="Cuatro casos de desarrollo. Reservas simultáneas, documentos únicos, acceso a tickets por rol y reglas para gestionar proyectos.">
+  <main class="cases">
+    <a href="/#proyectos">← Volver al portafolio</a>
+    <header>
+      <p class="eyeline">Wellington Armas · Backend .NET</p>
+      <h1>Decisiones técnicas</h1>
+      <nav aria-label="Casos técnicos">
+        {projects.map(p => <a href={`#${p.slug}`}>{p.title}</a>)}
+      </nav>
+    </header>
+    {projects.map((p, i) => (
+      <article id={p.slug} aria-labelledby={`title-${p.slug}`}>
+        <div>
+          <p class="eyeline">0{i+1} / {p.stack.join(" · ")}</p>
+          <h2 id={`title-${p.slug}`}>{p.title}</h2>
+          <p>{p.description}</p>
+          <p>{p.decision}</p>
+          {p.slug === "agendalo-facil" && (
+            <>
+              <h3>¿Y si se pierde la respuesta?</h3>
+              <p>El cliente reintenta la solicitud con la misma clave de operación. La API recupera la cita original y evita un segundo registro. Las pruebas cubren reintentos, horarios solapados y aislamiento entre negocios.</p>
+              <p>El código de producción es privado. En la demo, elige «Simular que otra persona toma el turno» para probar el conflicto con datos ficticios en el navegador.</p>
+            </>
+          )}
+          {p.slug === "trabajadores" && <p>La vista MVC recibe los datos, el servicio aplica las reglas y el repositorio ejecuta las operaciones de persistencia. Para editar, la comprobación de duplicados debe excluir al propio trabajador.</p>}
+          {p.slug === "helpdesk" && <p>Para probar los permisos, comparo qué puede hacer un cliente con su propio ticket, con uno ajeno y con las funciones de un administrador.</p>}
+          {p.slug === "focus-guard" && <p>Para empezar otro proyecto, el usuario debe completar o archivar el actual. El auditor comprueba cuánto tiempo lleva inactivo cada proyecto y puede enviar un aviso por WhatsApp.</p>}
+          <nav aria-label={`Enlaces de ${p.title}`}>
+            {p.demoUrl && <a href={p.demoUrl}>{p.slug === "helpdesk" ? "Abrir aplicación" : "Probar demo"} →</a>}
+            {p.codeUrl && <a href={p.codeUrl}>Ver código en GitHub ↗</a>}
+          </nav>
+        </div>
+        <figure>
+          {clips[p.slug] ? (
+            <video controls preload="none" playsinline poster={clips[p.slug].poster} src={clips[p.slug].src}
+              aria-label={`Recorrido de ${p.title} sin audio`} aria-describedby={`caption-${p.slug}`}></video>
+          ) : <img src={p.image} loading="lazy" alt={p.imageAlt}/>}
+          <figcaption id={`caption-${p.slug}`}>{clips[p.slug]?.text ?? p.imageAlt}
+            {p.slug !== "focus-guard" && " Vista con datos ficticios."}
+          </figcaption>
+        </figure>
+      </article>
+    ))}
+    <a href="/#contacto">Contactar con Wellington →</a>
+  </main>
+</BaseLayout>
+<style>
+  .cases { margin:auto; width:min(90%,1130px); padding:2.5rem 0 5rem; line-height:1.65; }
+  header { margin:4rem 0 2rem; }
+  .eyeline { font:500 .85rem/1.6 'JetBrains Mono',monospace; color:var(--c-accent3) }
+  h1,h2 { letter-spacing:-.04em; line-height:1.13; margin:.8rem 0 1.4rem }
+  h1 {font-size:clamp(2.5rem,6vw,4.5rem)}
+  h2 {font-size:clamp(2rem,4vw,2.8rem)}
+  article { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:clamp(2rem,5vw,4rem); border-top:1px solid var(--c-glass-border); padding:3.5rem 0; }
+  p {margin:.8rem 0; color:#c6d1e3}
+  nav {display:flex; gap:.8rem 1.5rem; flex-wrap:wrap; margin-top:1.5rem}
+  a {color:var(--c-accent1);font-weight:600;text-underline-offset:.3em}
+  video,img {display:block; width:100%;border-radius:12px; height:auto}
+  video {aspect-ratio:16/9; background:#101b2b}
+  figure,article > div {min-width:0}
+  figcaption{color:var(--c-muted);font-size:.9rem;margin-top:1rem}
+  @media(max-width:850px){article{grid-template-columns:minmax(0,1fr);padding:2.2rem 0}}
+</style>

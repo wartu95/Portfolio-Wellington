@@ -20,7 +20,6 @@ export const profile = {
   favicon: "/assets/ArtuwDev.webp",
   githubUrl: "https://github.com/wartu95",
   linkedinUrl: "https://www.linkedin.com/in/wartudev/",
-  oldSiteUrl: "https://wartu95.github.io/Portfolio-Wellington/",
   email: "wellingtonartu.17@gmail.com",
   cvUrl: "/CV-Wellington-Armas.pdf",
   openGraphImage: "/assets/og-wellington-armas.png",

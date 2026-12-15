@@ -26,8 +26,9 @@ const { project } = Astro.props as { project: Project };
       {project.highlights.map((item) => <li>{item}</li>)}
     </ul>
 
+    <a class="project-case" href={`/proyectos/#${project.slug}`} aria-label={`Ver caso técnico de ${project.title}`}>Ver caso técnico →</a>
     <div class="card-actions">
-      {project.codeUrl && <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+      {project.codeUrl && <a href={project.codeUrl} aria-label={`Código de ${project.title}`} target="_blank" rel="noopener noreferrer" class="btn-secondary">
         <img src="/assets/github-svgrepo-com.svg" alt="" aria-hidden="true" /> Código
       </a>}
       {
@@ -35,7 +36,7 @@ const { project } = Astro.props as { project: Project };
           <a href={project.demoUrl} class="btn-primary">Probar demo →</a>
         ) : project.demoUrl && (
           <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <img src="/assets/web-link-svgrepo-com.svg" alt="" aria-hidden="true" /> Ver Web
+            <img src="/assets/web-link-svgrepo-com.svg" alt="" aria-hidden="true" /> Abrir aplicación
           </a>
         )
       }

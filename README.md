@@ -2,9 +2,13 @@
 
 Hola, soy Wellington J. Armas Tuesta, Backend Developer .NET Junior. Desarrollé [mi portafolio](https://wellington-armas.netlify.app/) con Astro y lo publiqué en Netlify.
 
+[Casos técnicos](https://wellington-armas.netlify.app/proyectos/) · [English](https://wellington-armas.netlify.app/en/) · [CV en PDF](https://wellington-armas.netlify.app/CV-Wellington-Armas.pdf)
+
 ## Agéndalo Fácil
 
 [Prueba la demo de Agéndalo Fácil](https://wellington-armas.netlify.app/agendalo-facil/). Elige un horario para Ana, envía la solicitud y confirma la cita desde la agenda del negocio. Los datos son ficticios y se reinician al recargar la página.
+
+[Cómo gestiono dos solicitudes para un mismo turno](https://wellington-armas.netlify.app/proyectos/#agendalo-facil)
 
 ![Agenda de Estudio Luna con solicitudes pendientes y citas confirmadas](public/assets/agendalo-agenda.png)
 
@@ -84,7 +88,8 @@ Edita `src/data/projects.ts` y agrega la imagen en `public/assets`.
 
 Campos principales:
 
-- `title`
+- `slug` y `title` para la navegación y el título del caso
+- `decision` para explicar una decisión técnica
 - `image`
 - `imageAlt`
 - `description`
@@ -93,7 +98,7 @@ Campos principales:
 - `demoUrl`
 - `stack`
 
-No necesitas tocar `Projects.astro` ni `ProjectCard.astro`.
+Añade el texto en inglés a `src/pages/en.astro` con el mismo `slug`. Los vídeos opcionales se declaran en `src/pages/proyectos.astro` y solo se cargan cuando el visitante inicia la reproducción.
 
 ## SEO
 

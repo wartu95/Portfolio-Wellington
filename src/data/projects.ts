@@ -1,4 +1,6 @@
 export interface Project {
+  slug: string;
+  decision: string;
   title: string;
   image: string;
   imageAlt: string;
@@ -13,6 +15,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Agéndalo Fácil",
+    slug: "agendalo-facil",
+    decision: "Al guardar una cita, la API vuelve a consultar el horario dentro de una transacción. Si dos clientes compiten por el mismo turno, el segundo puede elegir otro sin perder sus datos.",
     image: "/assets/agendalo-agenda.png",
     imageAlt: "Agenda de Estudio Luna con citas pendientes y confirmadas",
     description:
@@ -29,8 +33,10 @@ export const projects: Project[] = [
   },
   {
     title: "Mantenimiento de Trabajadores",
-    image: "/assets/project-dotnet-workers.svg",
-    imageAlt: "Diagrama visual del proyecto Mantenimiento de Trabajadores en .NET",
+    slug: "trabajadores",
+    decision: "Antes de guardar un registro, la capa de aplicación verifica si el documento ya existe. Las pruebas con xUnit y Moq permiten comprobar esa regla sin levantar SQL Server.",
+    image: "/assets/workers.webp",
+    imageAlt: "Listado de trabajadores ficticios con filtros y acciones de edición",
     description:
       "Aplicación desarrollada como prueba técnica para gestionar trabajadores con validaciones de negocio y persistencia estructurada.",
     highlights: [
@@ -45,8 +51,10 @@ export const projects: Project[] = [
   },
   {
     title: "HelpDesk Lite",
-    image: "/assets/project-helpdesk.svg",
-    imageAlt: "Panel visual del proyecto HelpDesk Lite",
+    slug: "helpdesk",
+    decision: "La interfaz ofrece vistas distintas para clientes y agentes. Las políticas por fila de Supabase limitan qué tickets puede consultar cada usuario incluso si accede directamente a los datos.",
+    image: "/assets/helpdesk.webp",
+    imageAlt: "Bandeja de soporte con filtros de estado, prioridad y asignación",
     description:
       "MVP para gestionar tickets internos con roles, prioridades, conversación y seguimiento de estados.",
     highlights: [
@@ -62,6 +70,8 @@ export const projects: Project[] = [
   },
   {
     title: "Focus Guard MCP",
+    slug: "focus-guard",
+    decision: "Gemini interpreta el mensaje. Las reglas en TypeScript consultan el estado en Firebase y deciden si se admite un nuevo proyecto. Una respuesta ambigua del modelo no debe saltarse la regla de un proyecto activo.",
     image: "/assets/focus-guard-mcp.webp",
     imageAlt: "Diagrama de la aplicación Focus Guard MCP",
     description:

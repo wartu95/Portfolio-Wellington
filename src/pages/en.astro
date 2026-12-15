@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+import { profile } from "../data/profile";
+
+const copy: Record<string, string> = {
+  "agendalo-facil": "A booking system for service businesses. The API checks availability in a transaction and uses an operation key to handle retries. Use the browser simulation to see what happens when another client takes your slot. The production repository is private.",
+  trabajadores: "An employee directory built with ASP.NET Core MVC. The application layer checks for duplicate documents before saving a record. Tests use xUnit and Moq to exercise that rule without a live database.",
+  helpdesk: "A ticketing system for customers and support staff. Supabase row-level security policies restrict access to conversations, while agents can filter tickets by priority, assignee and status.",
+  "focus-guard": "A productivity assistant that limits work to one active project. Gemini interprets requests, TypeScript applies the rules, and Firestore keeps track of project activity.",
+};
+---
+<BaseLayout lang="en" title="Wellington Armas | Junior .NET Backend Developer" description="Backend developer in Lima, Peru. Explore my work with C#, ASP.NET Core, REST APIs and SQL Server, including a booking demo and public code samples.">
+  <main>
+    <nav aria-label="Main"><a href="/" lang="es">← Español</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+    <header>
+      <div>
+        <span>Junior .NET Backend Developer · Lima, Peru</span>
+        <h1>{profile.fullName}</h1>
+        <p>I build REST APIs and integrations for business applications using C#, ASP.NET Core, Entity Framework Core and SQL Server. I work with frontend developers and QA analysts to turn business rules into testable software.</p>
+        <nav aria-label="Profile"><a href={profile.cvUrl}>Download CV (Spanish)</a><a href={profile.githubUrl}>GitHub ↗</a><a href={profile.linkedinUrl}>LinkedIn ↗</a></nav>
+      </div>
+      <img src={profile.image} alt="Wellington Armas" width="260" height="266"/>
+    </header>
+    <h2>Experience</h2>
+    <h3>Backend Developer · Myper Software</h3>
+    <span>March 2026 – Present</span>
+    <p>I develop and maintain services for HR and workplace safety systems, integrate external services and troubleshoot API issues with Swagger and Postman.</p>
+    <h3>IT Support Assistant · Beton Decken</h3>
+    <span>January – April 2025</span>
+    <p>I automated reporting and equipment tracking with VBA and documented processes for ISO 9001:2015 certification.</p>
+    <p>I graduated from the Computing and IT program at CIBERTEC in Lima in 2024.</p>
+    <h2 id="work">Selected projects</h2>
+    <div class="work">
+      {projects.map(p => (
+        <article class="glass">
+          <img src={p.image} loading="lazy" alt="" width="640" height="360"/>
+          <div>
+            <h3>{p.title}</h3><span>{p.stack.join(" · ")}</span>
+            <p>{copy[p.slug]}</p>
+            <nav aria-label={p.title}>
+              {p.demoUrl && <a href={p.demoUrl}>Open demo (Spanish) →</a>}
+              {p.codeUrl && <a href={p.codeUrl}>View source ↗</a>}
+              <a href={`/proyectos/#${p.slug}`}>Technical notes (Spanish)</a>
+            </nav>
+          </div>
+        </article>
+      ))}
+    </div>
+    <h2 id="contact">Contact</h2>
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+  </main>
+</BaseLayout>
+<style>
+  main {max-width:1100px; margin:auto; padding:2rem 5% 5rem;line-height:1.6}
+  nav {display:flex; flex-wrap:wrap; gap:.75rem 1.5rem}
+  a {color:var(--c-accent1);text-underline-offset:.28em;font-weight:600;overflow-wrap:anywhere}
+  header {display:flex;align-items:center;gap:3rem;padding-top:4rem}
+  header img {border-radius:50%;object-fit:cover}
+  h1,h2,h3 {letter-spacing:-.035em;line-height:1.14}
+  h1 {font-size:clamp(2.6rem,5vw,4.25rem);margin:1rem 0}
+  h2 {font-size:2rem;border-top:1px solid var(--c-glass-border);padding-top:2rem;margin:3rem 0 1.5rem}
+  h3 {font-size:1.4rem;margin:1.3rem 0 .5rem}
+  p {margin:1rem 0;color:#c8d6e8;max-width:72ch}
+  span {font-size:.9rem;color:var(--c-accent3)}
+  .work {display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+  article {overflow:hidden}
+  article img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  article div {padding:0 1.25rem 1.6rem}
+  @media(max-width:750px){header{flex-direction:column-reverse;align-items:start;gap:1.5rem}header img{width:130px;height:auto}}
+</style>
